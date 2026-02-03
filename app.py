@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 import os
-from PIL import Image
 from logic import (
     limpiar_csv,
     preparar_dataframe,
@@ -11,11 +10,6 @@ from logic import (
     clientes_unicos
 
 )
-# Cargar la imagen
-imagen = Image.open("assets/Cervepar.png")
-# Mostrar la imagen centrada y más grande
-st.image(imagen, width=170)
-
 st.title("Detección de pedidos duplicados")
 
 # ⬆️ SUBIR ARCHIVO
@@ -55,3 +49,4 @@ if archivo:
     except Exception as e:
         st.error("Error al procesar el archivo")
         st.exception(e)
+
